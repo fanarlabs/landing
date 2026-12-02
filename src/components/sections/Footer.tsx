@@ -1,54 +1,44 @@
-import Image from "next/image";
-import { Instagram, Mail } from "lucide-react";
+import { useTranslations } from "next-intl";
 
-const socialLinks = [
-  {
-    label: "Twitter / X",
-    href: "https://www.instagram.com/daylst.app/",
-    icon: Instagram,
-  }
+// TODO: replace placeholder social URLs with the real Fanar accounts.
+const SOCIALS = [
+  { label: "X", href: "#" },
+  { label: "LinkedIn", href: "#" },
+  { label: "Instagram", href: "#" },
+  { label: "GitHub", href: "#" },
 ];
 
-export default function Footer() {
+export function Footer() {
+  const t = useTranslations("footer");
+  const year = new Date().getFullYear();
+
   return (
-    <footer className="border-t border-white/10 bg-black py-8">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-6 sm:flex-row">
-        {/* Left: Logo + Copyright */}
-        <div className="flex items-center gap-3">
-          <Image
-            src="/images/fanar-logo-light.png"
-            alt="Fanar"
-            width={28}
-            height={28}
-            className="h-7 w-7"
+    <footer className="py-12">
+      <div className="mx-auto flex max-w-7xl flex-col gap-10 px-5 sm:px-8 md:flex-row md:items-end md:justify-between">
+        <div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/brand/lockup-bilingual.svg"
+            alt="Fanar, فنار"
+            width={244}
+            height={50}
+            loading="lazy"
+            className="h-8 w-auto"
           />
-          <span className="text-sm text-white/40">
-            &copy; {new Date().getFullYear()} Fanar
-          </span>
+          <p className="mt-4 text-sm text-cream/60">{t("tagline")}</p>
         </div>
 
-        {/* Right: Socials + Email */}
-        <div className="flex items-center gap-5">
-          <a
-            href="mailto:info@daylst.com"
-            className="text-sm text-white/40 transition-colors hover:text-white"
-          >
-            <Mail className="inline-block h-4 w-4 mr-1.5 -mt-0.5" />
-            info@daylst.com
-          </a>
-          <span className="h-4 w-px bg-white/10" />
-          {socialLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={link.label}
-              className="text-white/60 transition-colors hover:text-white"
-            >
-              <link.icon className="h-4.5 w-4.5" />
-            </a>
-          ))}
+        <div className="flex flex-col gap-4 text-sm md:items-end">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2" aria-label={t("social")}>
+            {SOCIALS.map((s) => (
+              <li key={s.label}>
+                <a href={s.href} className="text-cream/60 transition-colors hover:text-cream">
+                  {s.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="text-cream/60">{t("rights", { year })}</p>
         </div>
       </div>
     </footer>

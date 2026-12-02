@@ -1,0 +1,80 @@
+{
+  "meta": {
+    "title": "Fanar · Handcrafted software",
+    "description": "Fanar builds and owns software products, held to a standard most teams skip."
+  },
+  "nav": {
+    "work": "Products",
+    "story": "Standards",
+    "contact": "Contact",
+    "switchLabel": "العربية",
+    "home": "Fanar home",
+    "skip": "Skip to content"
+  },
+  "hero": {
+    "title": "Handcrafted software.",
+    "subtitle": "Fanar is a software company that builds and owns its products. Every one is held to a standard most teams skip.",
+    "ctaPrimary": "Get in touch",
+    "ctaSecondary": "See the products"
+  },
+  "work": {
+    "heading": "Products",
+    "title": "What we’ve built.",
+    "body": "Every product is ours: designed, built and maintained in house.",
+    "live": "Live",
+    "soon": "Coming soon",
+    "notify": "Get notified",
+    "notifySubject": "Notify me when Tourida launches",
+    "daylst": {
+      "name": "Daylst",
+      "description": "A daily routine planner that fits the way your days actually go.",
+      "link": "daylst.com"
+    },
+    "tourida": {
+      "name": "Tourida",
+      "description": "A travel planner for stays, activities and trips off the usual path."
+    },
+    "ongoing": "Ongoing",
+    "opensource": {
+      "name": "Open source",
+      "description": "Libraries and tools we publish and maintain in public."
+    }
+  },
+  "story": {
+    "heading": "Standards",
+    "meaning": "means lighthouse in Arabic.",
+    "body": "Nobody praises a lighthouse for working. They only notice when it fails. That’s the bar.",
+    "principlesHeading": "The rules we don’t bend",
+    "principles": [
+      {
+        "title": "Finished means finished.",
+        "body": "Empty states, error states, slow networks, small screens. If a user can reach it, it’s designed."
+      },
+      {
+        "title": "Slow is broken.",
+        "body": "Performance isn’t a phase at the end. Every screen has a budget, and we keep it."
+      },
+      {
+        "title": "Fewer products, done properly.",
+        "body": "We’d rather own a few products people rely on than a long tail nobody maintains."
+      },
+      {
+        "title": "Built to be handed over.",
+        "body": "Clean code, documented decisions, no heroics. What we build holds up under new owners."
+      }
+    ]
+  },
+  "contact": {
+    "heading": "Contact",
+    "title": "Investing, acquiring or partnering?",
+    "body": "We’re open to the right conversation.",
+    "email": "hello@fanar.dev",
+    "copy": "Copy address",
+    "copied": "Copied"
+  },
+  "footer": {
+    "tagline": "Handcrafted software.",
+    "social": "Elsewhere",
+    "rights": "© {year} Fanar"
+  }
+}

@@ -51,10 +51,12 @@ Like the lighthouse guiding ships through darkness, Fanar illuminates the path f
 
 - **Name:** Fanar
 - **Meaning:** Lighthouse (Arabic)
-- **Brand Colors:** Gold (#d4a843), Cyan (#55b5c4), Blue (#3b82f6)
-- **Product Colors:** Daylst Green (#22c55e), Tourida Orange (#f97316)
+- **Brand Colors:** Ink (#1B1410), Surface (#2E241D), Bronze (#7A5523), Cream (#F3EDE4), Amber (#EBA53E), Amber Deep (#C27E1F), Glow (#FFE1A0)
+- **Product Colors:** Daylst Green (#22c55e), Tourida Orange (#f97316) — product tiles only
+- **Typography:** Poppins (Latin), Cairo (Arabic)
+- **Brand assets:** `src/Assets/` (full kit) · `public/brand/` (assets used by the site)
 - **Tone:** Modern, clean, premium, minimal
-- **Design Inspiration:** [daylst.com](https://daylst.com) — dark backgrounds, gradient blobs, simple entrance animations, zero WebGL clutter
+- **Design Inspiration:** editorial, big type, warm ink backgrounds, the drop pattern, zero WebGL
 - **Bilingual:** English (LTR) + Arabic (RTL)
 - **Default Theme:** Dark
 

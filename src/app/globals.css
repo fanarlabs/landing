@@ -4,24 +4,33 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ── Fanar brand tokens ─────────────────────────────────────────────── */
 @theme inline {
+  /* Core palette (from the brand kit) */
+  --color-ink: #1b1410;
+  --color-ink-2: #231a15;
+  --color-line: #2e241d;
+  --color-surface: #2e241d;
+  --color-bronze: #7a5523;
+  --color-cream: #f3ede4;
+  --color-amber: #eba53e;
+  --color-amber-deep: #c27e1f;
+  --color-glow: #ffe1a0;
+
+  /* Product accents, used only on product tiles */
+  --color-daylst: #22c55e;
+  --color-tourida: #f97316;
+
+  /* Type */
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  /* Latin glyphs use the already-preloaded Poppins; Arabic glyphs fall through to Cairo.
+     "Poppins" is named directly (not var(--font-poppins)) to skip its local-Arial
+     fallback face, which would otherwise catch Arabic text before Cairo. */
+  --font-arabic: "Poppins", var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
+
+  /* shadcn semantic mapping */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -45,59 +54,91 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
-  --color-gold: #d4a843;
-  --color-cyan: #55b5c4;
-  --color-blue: #3b82f6;
-  --color-daylst: #22c55e;
-  --color-tourida: #f97316;
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --radius: 0.75rem;
+  --background: #1b1410;
+  --foreground: #f3ede4;
+  --card: #231a15;
+  --card-foreground: #f3ede4;
+  --popover: #231a15;
+  --popover-foreground: #f3ede4;
+  --primary: #eba53e;
+  --primary-foreground: #1b1410;
+  --secondary: #2e241d;
+  --secondary-foreground: #f3ede4;
+  --muted: #2e241d;
+  --muted-foreground: rgb(243 237 228 / 0.62);
+  --accent: #2e241d;
+  --accent-foreground: #f3ede4;
+  --destructive: #f87171;
+  --border: rgb(243 237 228 / 0.09);
+  --input: rgb(243 237 228 / 0.14);
+  --ring: #eba53e;
+  color-scheme: dark;
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring/60;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    background: var(--color-ink);
   }
   body {
     @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  html[lang="ar"] body {
+    font-family: var(--font-arabic);
+  }
+  /* Cairo runs lighter than Poppins at the same weight. Push its variable wght axis up
+     so Arabic headings match the English ones; Poppins is static and ignores this. */
+  html[lang="ar"] .font-medium {
+    font-variation-settings: "wght" 650;
+  }
+  html[lang="ar"] .font-semibold {
+    font-variation-settings: "wght" 750;
+  }
+  ::selection {
+    background: rgb(235 165 62 / 0.35);
+    color: var(--color-cream);
   }
 }
 
-html {
-  scroll-behavior: smooth;
+/* Scroll-driven fade-in for <Reveal>. No JS; skipped where unsupported or reduced motion. */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+/* Nav border appears once the page scrolls. Without support it just stays visible. */
+@keyframes nav-border {
+  from {
+    border-bottom-color: transparent;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  .nav-scroll {
+    animation: nav-border linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 24px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -110,34 +151,5 @@ html {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-}
-
-@keyframes star-movement-bottom {
-  0% { transform: translate(0%, 0%); opacity: 1; }
-  100% { transform: translate(-100%, 0%); opacity: 0; }
-}
-
-@keyframes star-movement-top {
-  0% { transform: translate(0%, 0%); opacity: 1; }
-  100% { transform: translate(100%, 0%); opacity: 0; }
-}
-
-.animate-star-movement-bottom {
-  animation: star-movement-bottom 6s linear infinite alternate;
-}
-
-.animate-star-movement-top {
-  animation: star-movement-top 6s linear infinite alternate;
-}
-
-@keyframes pulse-scroll {
-  0%, 100% {
-    opacity: 0.4;
-    transform: translateY(0);
-  }
-  50% {
-    opacity: 1;
-    transform: translateY(4px);
   }
 }

@@ -8,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://fanar.ai/sitemap.xml",
+    sitemap: "https://fanar.dev/sitemap.xml",
   };
 }
