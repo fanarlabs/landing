@@ -1,5 +1,5 @@
-// Edge middleware (not Next 16 `proxy.ts`): OpenNext Cloudflare does not
-// support Node.js middleware yet.
+// Edge middleware (not Next 16 `proxy.ts`): OpenNext marks Node.js middleware on
+// Cloudflare as experimental, so stay on the supported edge runtime for now.
 import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
 
